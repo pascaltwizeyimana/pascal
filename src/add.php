@@ -1,17 +1,14 @@
 <?php
+include "config.php";
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $products = json_decode(file_get_contents("data/products.json"), true);
+    $name = $_POST['name'];
+    $category = $_POST['category'];
+    $quantity = $_POST['quantity'];
+    $price = $_POST['price'];
 
-    $newProduct = [
-        "name" => $_POST["name"],
-        "quantity" => $_POST["quantity"],
-        "price" => $_POST["price"]
-    ];
-
-    $products[] = $newProduct;
-
-    file_put_contents("data/products.json", json_encode($products));
-
+    $conn->query("INSERT INTO products (name, category, quantity, price)
+                  VALUES ('$name','$category','$quantity','$price')");
     header("Location: index.php");
 }
 ?>
@@ -19,21 +16,21 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Add Product</title>
-    <link rel="stylesheet" href="style.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
+<body class="bg-dark text-white">
 
-<h1>Add Basketball Product</h1>
+<div class="container mt-4">
+<h2>Add Product</h2>
 
 <form method="POST">
-    <input type="text" name="name" placeholder="Product Name" required>
-    <input type="number" name="quantity" placeholder="Quantity" required>
-    <input type="number" name="price" placeholder="Price" required>
-    <button type="submit">Add</button>
+    <input class="form-control mb-2" name="name" placeholder="Product Name" required>
+    <input class="form-control mb-2" name="category" placeholder="Category" required>
+    <input class="form-control mb-2" type="number" name="quantity" placeholder="Quantity" required>
+    <input class="form-control mb-2" type="number" step="0.01" name="price" placeholder="Price" required>
+    <button class="btn btn-success">Save</button>
 </form>
 
-<a href="index.php">Back</a>
-
+</div>
 </body>
 </html>

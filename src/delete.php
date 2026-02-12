@@ -1,10 +1,5 @@
 <?php
-$products = json_decode(file_get_contents("data/products.json"), true);
-
-$id = $_GET["id"];
-
-unset($products[$id]);
-
-file_put_contents("data/products.json", json_encode(array_values($products)));
-
+include "config.php";
+$id = $_GET['id'];
+$conn->query("DELETE FROM products WHERE id=$id");
 header("Location: index.php");
